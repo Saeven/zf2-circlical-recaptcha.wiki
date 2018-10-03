@@ -74,6 +74,9 @@ Here's an example.  First, build your Form and your InputFilter; basic skeletons
                 'name' => self::RECAPTCHA,
                 'required' => true,
                 'messages' => [_("Please complete the anti-robot check!")],
+                'validators' => [
+                    ['name' => \CirclicalRecaptcha\Form\Validator\RecaptchaValidator::class,],
+                ],
             ]);
     
             $this->get(self::RECAPTCHA)->setBreakOnFailure(true);
@@ -155,5 +158,4 @@ Lastly, where you typically use Forms in controllers, inject the form into your 
     new FooController($container->get(RegistrationForm::class));
 
 Hopefully this is enough to get you going!
-
 
